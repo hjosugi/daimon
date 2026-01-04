@@ -21,6 +21,8 @@ steps:
       - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/daimon-api:latest'
       - '.'
     dir: 'backend'
+    env:
+      - 'DOCKER_BUILDKIT=1'
     waitFor: ['pull-cache']
     timeout: '1200s'
 
