@@ -9,20 +9,19 @@ steps:
     id: 'pull-cache'
 
   - name: 'gcr.io/cloud-builders/docker'
+    entrypoint: 'bash'
     args:
-      - 'build'
-      - '--cache-from'
-      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/daimon-api:latest'
-      - '--build-arg'
-      - 'BUILDKIT_INLINE_CACHE=1'
-      - '-t'
-      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/daimon-api:${SHORT_SHA}'
-      - '-t'
-      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/daimon-api:latest'
-      - '.'
+      - '-c'
+      - |
+        docker buildx create --use --name builder --driver docker-container || true
+        docker buildx build \
+          --cache-from ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/daimon-api:latest \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          -t ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/daimon-api:${SHORT_SHA} \
+          -t ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/daimon-api:latest \
+          --load \
+          .
     dir: 'backend'
-    env:
-      - 'DOCKER_BUILDKIT=1'
     waitFor: ['pull-cache']
     timeout: '1200s'
 
