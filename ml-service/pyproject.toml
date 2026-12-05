@@ -10,7 +10,7 @@ dependencies = [
     # When updating uv.lock, run `uv sync --locked --no-install-project`,
     # `uv run pytest`, and the import smoke test mirrored in CI.
     "fastapi==0.165.0",
-    "uvicorn[standard]==0.54.0",
+    "uvicorn[standard]==0.55.0",
     # sentence-transformers stays pinned because the 384-d embedding contract,
     # chunk pooling behavior, and Qdrant index compatibility depend on this stack.
     "sentence-transformers==6.3.0",
@@ -68,7 +68,7 @@ requires-dist = []
 [dependency-groups]
 dev = [
     # Keep TestClient on the httpx line validated with the pinned FastAPI stack.
-    "httpx<0.29",
+    "httpx<0.30",
     "pytest>=9.1.1",
     "ruff>=0.16.2",
 ]
